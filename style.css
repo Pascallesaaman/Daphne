@@ -1,0 +1,464 @@
+
+/* LETTERTYPES */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap');
+
+
+/* KLEUREN EN AFMETINGEN */
+
+:root {
+    --cream: #faf6ef;
+    --beige: #e7d9c8;
+    --brown: #76594a;
+    --green: #a3ad95;
+    --dark: #44362f;
+
+    --book-width: 220px;
+    --book-gap: 40px;
+}
+
+
+/* ALGEMENE INSTELLINGEN */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', Arial, sans-serif;
+    line-height: 1.5;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Playfair Display', Georgia, serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input {
+    font: inherit;
+}
+
+
+/* NAVIGATIE */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 6%;
+    border-bottom: 1px solid var(--beige);
+    gap: 20px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--brown);
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    font-size: 14px;
+}
+
+nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+
+/* ALGEMENE INHOUD */
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 28px 24px;
+    min-height: 75vh;
+}
+
+.intro {
+    text-align: center;
+    margin: 15px 0 30px;
+}
+
+.intro h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 8px 0;
+}
+
+.intro p,
+.muted {
+    color: var(--brown);
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--brown);
+}
+
+
+/* KNOPPEN */
+
+button {
+    cursor: pointer;
+    border: 1px solid var(--brown);
+    border-radius: 30px;
+    padding: 10px 20px;
+    background: var(--brown);
+    color: white;
+}
+
+button:hover {
+    background: var(--dark);
+    color: white;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid #637655;
+    outline-offset: 3px;
+}
+
+.secondary,
+.genres button {
+    background: transparent;
+    color: var(--brown);
+}
+
+.genres button.active,
+.secondary[aria-pressed="true"] {
+    background: var(--brown);
+    color: white;
+}
+
+.genres,
+.actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.genres {
+    margin-bottom: 28px;
+}
+
+
+/* INDELING VAN DE TWEE BOEKEN */
+
+.books {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 280px));
+    justify-content: center;
+    column-gap: var(--book-gap);
+    row-gap: 24px;
+    align-items: start;
+}
+
+.book {
+    text-align: center;
+    min-width: 0;
+}
+
+.book h2 {
+    font-size: 22px;
+    margin: 0 0 16px;
+}
+
+.book h3 {
+    font-size: 20px;
+    line-height: 1.3;
+    height: 78px;
+    overflow: auto;
+    margin: 15px 0 4px;
+    overflow-wrap: anywhere;
+}
+
+.book p {
+    margin: 0 0 6px;
+}
+
+
+/* BOEKOMSLAGEN */
+
+.book-cover {
+    width: min(100%, var(--book-width));
+    aspect-ratio: 2 / 3;
+    margin: auto;
+    perspective: 1000px;
+    background: transparent;
+}
+
+.cover-face {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+    transform: rotateY(0);
+    transition: transform 0.35s ease-in-out;
+    filter: drop-shadow(3px 6px 6px #44362f25);
+}
+
+.cover-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* FLIPANIMATIE */
+
+.cover-face.flip-out {
+    transform: rotateY(90deg);
+}
+
+.cover-face.flip-in {
+    transform: rotateY(-90deg);
+    transition: none;
+}
+
+
+/* TIJDELIJKE OMSLAG ALS EEN AFBEELDING ONTBREEKT */
+
+.placeholder {
+    width: 100%;
+    height: 100%;
+    background: #687b68;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    padding: 18px;
+    border: 5px double #faf6ef;
+    font-family: Georgia, serif;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+.placeholder small {
+    font-family: Arial, sans-serif;
+}
+
+
+/* GENRE ONDER DE BOEKEN */
+
+.tag {
+    font-size: 13px;
+    color: var(--brown);
+}
+
+
+/* KNOPPEN ONDER DE BOEKEN */
+
+.actions {
+    grid-column: 1 / -1;
+}
+
+
+/* UITLEG AANBEVELING */
+
+.recommendation {
+    max-width: 700px;
+    margin: 30px auto 10px;
+    padding: 22px;
+    background: var(--beige);
+    border-radius: 12px;
+    text-align: center;
+    min-height: 145px;
+}
+
+.recommendation h2 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.recommendation p {
+    margin-bottom: 0;
+}
+
+#counter,
+#empty,
+#status {
+    text-align: center;
+}
+
+#status {
+    font-size: 13px;
+    min-height: 20px;
+    margin: 0;
+    color: var(--brown);
+}
+
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    border-top: 1px solid var(--beige);
+    padding: 24px;
+    color: var(--brown);
+    font-size: 13px;
+}
+
+
+/* BOEKENKAST EN LEESLIJST */
+
+.collection {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 22px;
+    margin-top: 24px;
+}
+
+.collection article {
+    background: #fffaf4;
+    border: 1px solid var(--beige);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+}
+
+.collection .book-cover {
+    width: 130px;
+}
+
+.collection h3 {
+    font-size: 18px;
+}
+
+.collection button {
+    font-size: 12px;
+    margin: 4px;
+    padding: 8px 12px;
+}
+
+
+/* ZOEKBALK */
+
+input {
+    display: block;
+    width: min(100%, 400px);
+    padding: 12px;
+    border: 1px solid var(--brown);
+    border-radius: 8px;
+    background: transparent;
+    margin-top: 6px;
+}
+
+
+/* LEESJAAR STATISTIEKEN */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.stat {
+    background: var(--beige);
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 30px;
+}
+
+.bar {
+    height: 12px;
+    background: var(--beige);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    background: #687b68;
+}
+
+.genre-row {
+    margin: 16px 0;
+}
+
+
+/* MOBIELE VERSIE */
+
+@media (max-width: 650px) {
+
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    main {
+        padding: 18px 14px;
+    }
+
+    .books {
+        column-gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .book h2 {
+        font-size: 17px;
+        min-height: 52px;
+    }
+
+    .book h3 {
+        font-size: 16px;
+        height: 85px;
+    }
+
+    .actions button {
+        font-size: 13px;
+    }
+
+    .recommendation {
+        min-height: 0;
+    }
+
+}
+
+
+/* TOEGANKELIJKHEID ANIMATIES */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cover-face {
+        transition: none !important;
+    }
+
+}

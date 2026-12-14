@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daphne leest.</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <a class="logo" href="#home">Daphne's boekenkast</a>
+
+        <nav aria-label="Navigatie">
+            <a href="#home">Home</a>
+            <a href="#boekenkast">Mijn boekenkast</a>
+            <a href="#leeslijst">Mijn leeslijst</a>
+            <a href="#leesjaar">Mijn leesjaar 2026</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <p id="status" role="status" aria-live="polite"></p>
+
+        <!-- HOME -->
+
+        <section id="home" class="page">
+
+            <div class="intro">
+                <h1>Wat wordt jouw volgende boek?</h1>
+                <p>Ontdek nieuwe verhalen op basis van de boeken die je al hebt gelezen.</p>
+            </div>
+
+            <div id="genres" class="genres" aria-label="Filter op genre"></div>
+
+            <p id="empty" hidden>
+                Geen nieuwe aanbevelingen voor dit genre.
+            </p>
+
+            <div id="matches">
+
+                <div class="books">
+
+                    <!-- Gelezen boek -->
+
+                    <article class="book">
+                        <h2>Dit heb je gelezen</h2>
+
+                        <div class="book-cover" id="read-cover"></div>
+
+                        <h3 id="read-title"></h3>
+                        <p id="read-author"></p>
+                        <p id="read-genre" class="tag"></p>
+                    </article>
+
+                    <!-- Aanbevolen boek -->
+
+                    <article class="book">
+                        <h2>Iets voor jou?</h2>
+
+                        <div class="book-cover" id="recommended-cover"></div>
+
+                        <h3 id="recommended-title"></h3>
+                        <p id="recommended-author"></p>
+                        <p id="recommended-genre" class="tag"></p>
+                    </article>
+
+                    <!-- Knoppen -->
+
+                    <div class="actions">
+
+                        <button id="discover">
+                            ↻ Ontdek een ander boek
+                        </button>
+
+                        <button id="favorite" class="secondary" aria-pressed="false">
+                            ♡ Bewaar boek
+                        </button>
+
+                        <button id="mark" class="secondary">
+                            Al gelezen
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Uitleg aanbeveling -->
+
+                <section class="recommendation">
+                    <h2>Waarom dit boek bij jou past</h2>
+                    <p id="reason"></p>
+                </section>
+
+                <p id="counter" class="muted"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MIJN BOEKENKAST -->
+
+        <section id="boekenkast" class="page" hidden>
+
+            <div class="intro">
+                <h1>Mijn boekenkast</h1>
+                <p>Alle verhalen die je al hebt ontdekt.</p>
+            </div>
+
+            <label for="search">Zoek een boek of auteur</label>
+
+            <input id="search" type="search" placeholder="Zoeken...">
+
+            <div id="shelf" class="collection"></div>
+
+        </section>
+
+
+        <!-- MIJN LEESLIJST -->
+
+        <section id="leeslijst" class="page" hidden>
+
+            <div class="intro">
+                <h1>Mijn leeslijst</h1>
+                <p>Bewaar de verhalen die je nog wilt lezen.</p>
+            </div>
+
+            <div id="wishlist" class="collection"></div>
+
+        </section>
+
+
+        <!-- MIJN LEESJAAR -->
+
+        <section id="leesjaar" class="page" hidden>
+
+            <div class="intro">
+                <h1>Mijn leesjaar 2026</h1>
+                <p>Een jaar vol verhalen.</p>
+            </div>
+
+            <div id="stats" class="stats"></div>
+
+            <h2>Genres in jouw boekenkast</h2>
+
+            <div id="genre-stats"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Speciaal voor Daphne
+    </footer>
+
+</body>
+
+</html>

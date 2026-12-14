@@ -1,0 +1,80 @@
+
+{
+    "books": [
+        {
+            "id": "book-lovers",
+            "title": "Book Lovers",
+            "author": "Emily Henry",
+            "genre": "Romantiek",
+            "cover": "images/booklovers.jpg",
+            "readYear": 2026
+        },
+        {
+            "id": "the-hating-game",
+            "title": "The Hating Game",
+            "author": "Sally Thorne",
+            "genre": "Romantiek",
+            "cover": "images/thehatinggame.jpeg"
+        },
+        {
+            "id": "fourth-wing",
+            "title": "Fourth Wing",
+            "author": "Rebecca Yarros",
+            "genre": "Fantasy",
+            "cover": "images/fourthwing.jpg",
+            "readYear": 2026
+        },
+        {
+            "id": "acotar",
+            "title": "A Court of Thorns and Roses",
+            "author": "Sarah J. Maas",
+            "genre": "Fantasy",
+            "cover": "images/acotar.jpeg"
+        },
+        {
+            "id": "silent-patient",
+            "title": "The Silent Patient",
+            "author": "Alex Michaelides",
+            "genre": "Thriller",
+            "cover": "images/thesilentpatient.jpeg",
+            "readYear": 2026
+        },
+        {
+            "id": "gone-girl",
+            "title": "Gone Girl",
+            "author": "Gillian Flynn",
+            "genre": "Thriller",
+            "cover": "images/gonegirl.jpg"
+        },
+        {
+            "id": "beach-read",
+            "title": "Beach Read",
+            "author": "Emily Henry",
+            "genre": "Romantiek",
+            "cover": "images/beachread.jpg"
+        }
+    ],
+
+    "matches": [
+        {
+            "read": "book-lovers",
+            "recommended": "the-hating-game",
+            "reason": "Beide boeken combineren scherpe dialogen, humor en romantische rivaliteit."
+        },
+        {
+            "read": "fourth-wing",
+            "recommended": "acotar",
+            "reason": "Een magische wereld, gevaarlijke uitdagingen en romantiek staan in beide verhalen centraal."
+        },
+        {
+            "read": "silent-patient",
+            "recommended": "gone-girl",
+            "reason": "Beide psychologische thrillers spelen met geheimen, onverwachte wendingen en vertrouwen."
+        },
+        {
+            "read": "book-lovers",
+            "recommended": "beach-read",
+            "reason": "Dezelfde auteur, humor, romantiek en personages die hun eigen verwachtingen moeten loslaten."
+        }
+    ]
+}
