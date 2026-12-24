@@ -130,13 +130,7 @@ function renderGenres() {
 
     root.replaceChildren();
 
-    const genres = [
-        "Alles",
-        ...new Set(
-            matches.map(m => find(m.recommended)?.genre)
-                .filter(Boolean)
-        )
-    ];
+    const genres = ["Alles", "Romantiek", "Fantasy", "Thriller"];
 
     for (const g of genres) {
 
@@ -606,7 +600,7 @@ fetch("books.json")
 
         books = data.books;
 
-        matches = data.matches;
+        matches = shuffle(data.matches);
 
         renderAll();
 
@@ -620,3 +614,12 @@ fetch("books.json")
         $("matches").hidden = true;
 
     });
+
+    function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+
+    return array;
+}
