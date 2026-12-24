@@ -462,3 +462,25 @@ input {
     }
 
 }
+
+#home .book #read-author,
+#home .book #recommended-author,
+#home .book #read-genre,
+#home .book #recommended-genre {
+    display: none;
+}
+
+@media (max-width: 650px) {
+    .book h2 {
+        height: 52px;
+        margin-bottom: 16px;
+    }
+
+    .book-cover {
+        aspect-ratio: 2 / 3;
+    }
+
+    .book h3 {
+        margin-top: 15px;
+    }
+}
